@@ -7,146 +7,226 @@
 <meta name="description" content="有時寫字、有時做設計、有時想。書籍・刊物・海報・繪本・電影美術。">
 <meta property="og:title" content="林子淇｜個人名片">
 <meta property="og:description" content="有時寫字、有時做設計、有時想。">
+<meta property="og:image" content="images/w4-film.jpg">
+<meta name="theme-color" content="#0B0B0B">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --paper: #F6F2EA; --ink: #1E1C1A; --muted: #6B655E; --soft: #B5ADA3; --accent: #C0472B;
-  }
+  :root { --bg: #0B0B0B; --text: #EDEAE4; --muted: #8F8A82; --line: #2B2A28; }
   * { box-sizing: border-box; }
   body {
-    margin: 0; min-height: 100vh; background: #E9E3D8; color: var(--ink);
-    font-family: 'Noto Sans TC', sans-serif;
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: 'Jost', 'Noto Sans TC', sans-serif; font-weight: 400;
     display: flex; flex-direction: column; align-items: center;
-    padding: 48px 20px 64px; gap: 40px;
+    padding: 40px 24px 72px; gap: 48px; position: relative;
   }
-  .hint { font-size: 14px; color: var(--muted); letter-spacing: 0.1em; margin: -24px 0 0; }
+  /* 網站底圖：作品圖，壓暗 */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1;
+    background: linear-gradient(rgba(11,11,11,.72), rgba(11,11,11,.9)), url("images/w4-film.jpg") center / cover no-repeat;
+  }
+  .face { box-shadow: 0 30px 70px rgba(0,0,0,.65); }
+  .top { width: 100%; max-width: 1120px; display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 0.35em; color: var(--muted); }
 
-  /* 翻面名片 */
-  .card-wrap { width: 100%; max-width: 560px; aspect-ratio: 7 / 4; perspective: 1600px; }
+  /* 橫式翻面名片 */
+  .card-wrap { width: 100%; max-width: 1120px; aspect-ratio: 16 / 9; perspective: 2400px; }
   .card {
     position: relative; width: 100%; height: 100%; border: 0; padding: 0; background: none;
-    cursor: pointer; transform-style: preserve-3d; transition: transform 0.8s cubic-bezier(.2,.7,.2,1);
+    cursor: pointer; transform-style: preserve-3d; transition: transform 1s cubic-bezier(.2,.7,.2,1);
     font: inherit; color: inherit; text-align: left;
   }
   .card.flipped { transform: rotateY(180deg); }
   .face {
-    position: absolute; inset: 0; backface-visibility: hidden; border-radius: 10px;
-    padding: 7% 7.5%; display: flex; flex-direction: column; justify-content: space-between;
-    box-shadow: 0 20px 50px rgba(30,28,26,.18), 0 2px 6px rgba(30,28,26,.12);
-    container-type: inline-size;
+    position: absolute; inset: 0; backface-visibility: hidden; overflow: hidden; background: #111;
+    border: 1px solid var(--line); container-type: inline-size;
   }
-  .front { background: var(--paper); }
-  .back { background: var(--ink); color: var(--paper); transform: rotateY(180deg); }
-  .bar { width: 10cqw; height: 1.1cqw; background: var(--accent); }
-  .row { display: flex; justify-content: space-between; align-items: center; gap: 4cqw; }
-  .label { font-size: 2.6cqw; letter-spacing: 0.3em; color: var(--muted); }
-  .name { font-family: 'Noto Serif TC', serif; font-weight: 700; font-size: 20cqw; line-height: 1; letter-spacing: 0.12em; margin: 0; }
-  .tagline { font-family: 'Noto Serif TC', serif; font-size: 4.8cqw; letter-spacing: 0.08em; color: #3A3632; margin: 3cqw 0 0; }
-  .fields { font-size: 3.4cqw; color: var(--muted); letter-spacing: 0.06em; }
-  .back .label { color: var(--soft); }
-  .back-name { font-family: 'Noto Serif TC', serif; font-weight: 700; font-size: 7cqw; letter-spacing: 0.12em; }
-  .info { display: flex; flex-direction: column; gap: 4cqw; min-width: 0; }
-  .info div:last-child { font-size: 3.6cqw; margin-top: 1.4cqw; word-break: break-all; }
-  .qr { width: 30cqw; flex-shrink: 0; background: #fff; border-radius: 1.4cqw; display: block; }
+  .back { transform: rotateY(180deg); background: #0E0E0E; }
+  .corner { position: absolute; font-size: 1.2cqw; letter-spacing: 0.35em; color: var(--muted); }
+  .name { position: absolute; left: 6cqw; top: 17cqw; margin: 0; font-family: 'Noto Serif TC', serif; font-weight: 700; font-size: 9.5cqw; line-height: 1; letter-spacing: 0.14em; }
+  .tagline { position: absolute; left: 6.2cqw; top: 30cqw; margin: 0; font-family: 'Noto Serif TC', serif; font-weight: 500; font-size: 1.9cqw; letter-spacing: 0.16em; color: #CFCAC2; }
+  .rule { position: absolute; left: 6.2cqw; top: 35.5cqw; width: 6cqw; height: 1px; background: var(--text); }
+  .disc { position: absolute; left: 6.2cqw; bottom: 5.5cqw; font-size: 1.2cqw; letter-spacing: 0.3em; color: var(--muted); line-height: 2; }
+
+  .back-name { position: absolute; left: 6cqw; top: 6cqw; font-family: 'Noto Serif TC', serif; font-weight: 700; font-size: 3.4cqw; letter-spacing: 0.14em; }
+  .info { position: absolute; left: 6cqw; top: 22cqw; display: flex; flex-direction: column; gap: 3.4cqw; }
+  .label { font-size: 1.15cqw; letter-spacing: 0.35em; color: var(--muted); margin-bottom: 0.9cqw; }
+  .value { font-size: 2.5cqw; font-weight: 300; letter-spacing: 0.03em; }
+  .value.zh { font-family: 'Noto Sans TC', sans-serif; font-size: 1.8cqw; font-weight: 300; }
+  .qr { position: absolute; right: 8cqw; top: 14cqw; width: 21cqw; height: 21cqw; display: block; }
+  .qr-cap { position: absolute; right: 8cqw; top: 37cqw; width: 21cqw; text-align: center; font-size: 1.15cqw; letter-spacing: 0.35em; color: var(--muted); }
 
   /* 下方內容 */
-  main { width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 40px; }
-  .actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  main { width: 100%; max-width: 1120px; display: flex; flex-direction: column; gap: 64px; }
+  .hint { margin: -36px 0 0; font-size: 12px; letter-spacing: 0.3em; color: var(--muted); text-align: center; }
+  .actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .btn {
-    min-height: 48px; border-radius: 8px; border: 1.5px solid var(--ink); background: transparent;
-    font: inherit; font-size: 15px; color: var(--ink); cursor: pointer; text-decoration: none;
-    display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 10px;
+    min-height: 56px; border: 1px solid #4A4844; background: transparent; border-radius: 0;
+    font: inherit; font-family: 'Noto Sans TC', sans-serif; font-size: 15px; letter-spacing: 0.2em; color: var(--text);
+    cursor: pointer; text-decoration: none; display: flex; align-items: center; justify-content: center;
+    transition: background .25s, color .25s;
   }
-  .btn.primary { background: var(--ink); color: var(--paper); }
-  .btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
-  section h2 { font-family: 'Noto Serif TC', serif; font-size: 22px; margin: 0 0 16px; letter-spacing: 0.08em; }
-  section h2 span { font-family: 'Noto Sans TC', sans-serif; font-size: 13px; color: var(--muted); letter-spacing: 0.3em; margin-left: 10px; font-weight: 400; }
-  .works { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .works a {
-    display: flex; justify-content: space-between; align-items: center; min-height: 56px; padding: 0 16px;
-    background: var(--paper); border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 16px;
-  }
-  .works a:hover { color: var(--accent); }
-  .works small { color: var(--muted); font-size: 12px; }
-  .persona { background: var(--paper); border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
-  .persona .type { font-family: 'Noto Serif TC', serif; font-size: 32px; font-weight: 700; color: var(--accent); letter-spacing: 0.1em; }
-  .persona .type small { font-family: 'Noto Sans TC', sans-serif; font-size: 14px; color: var(--muted); font-weight: 400; margin-left: 10px; letter-spacing: 0.1em; }
-  .persona p { margin: 0; line-height: 1.8; font-size: 15px; }
-  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
-  .tags span { font-size: 13px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--soft); color: #3A3632; }
-  footer { font-size: 12px; color: var(--muted); letter-spacing: 0.1em; text-align: center; }
+  .btn:hover { background: var(--text); color: var(--bg); }
+
+  .head { display: flex; align-items: baseline; gap: 16px; margin: 0 0 24px; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+  .head h2 { margin: 0; font-family: 'Noto Serif TC', serif; font-weight: 500; font-size: 24px; letter-spacing: 0.14em; }
+  .head span { font-size: 12px; letter-spacing: 0.35em; color: var(--muted); }
+  .head small { margin-left: auto; font-size: 12px; color: var(--muted); letter-spacing: 0.15em; }
+
+  .strip { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 18px; scrollbar-color: #444 transparent; }
+  .work { flex: 0 0 320px; scroll-snap-align: start; color: var(--text); text-decoration: none; display: flex; flex-direction: column; gap: 14px; }
+  .work .pic { aspect-ratio: 4 / 3; overflow: hidden; background: #1A1A1A; }
+  .work img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(.35) brightness(.85); transition: transform .6s, filter .6s; }
+  .work:hover img { transform: scale(1.04); filter: none; }
+  .work .t { display: flex; gap: 14px; align-items: baseline; font-family: 'Noto Sans TC', sans-serif; font-size: 16px; letter-spacing: 0.08em; }
+  .work .t i { font-style: normal; font-family: 'Jost', sans-serif; font-size: 12px; color: var(--muted); letter-spacing: 0.2em; }
+  .work .t small { margin-left: auto; font-family: 'Jost', sans-serif; color: var(--muted); font-size: 12px; letter-spacing: 0.15em; }
+
+  .skills { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; }
+  .skills li { border-bottom: 1px solid var(--line); padding: 18px 0; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .skills b { font-family: 'Noto Sans TC', sans-serif; font-size: 16px; font-weight: 400; letter-spacing: 0.1em; }
+  .skills span { font-size: 11px; letter-spacing: 0.3em; color: var(--muted); }
+
+  /* 作品大圖視窗 */
+  .viewer { border: 0; padding: 0; background: transparent; color: var(--text); max-width: min(1100px, 94vw); width: 100%; }
+  .viewer::backdrop { background: rgba(5,5,5,.92); }
+  .viewer figure { margin: 0; display: flex; flex-direction: column; gap: 16px; }
+  .viewer img { width: 100%; max-height: 78vh; object-fit: contain; display: block; background: #111; }
+  .viewer figcaption { display: flex; align-items: baseline; gap: 14px; font-family: 'Noto Sans TC', sans-serif; font-size: 18px; letter-spacing: 0.1em; }
+  .viewer figcaption i { font-style: normal; font-family: 'Jost', sans-serif; font-size: 12px; color: var(--muted); letter-spacing: 0.2em; }
+  .viewer figcaption a { margin-left: auto; font-size: 13px; color: var(--muted); letter-spacing: 0.15em; }
+  .viewer figcaption a:hover { color: var(--text); }
+  .nav { display: flex; gap: 8px; }
+  .icon-btn { width: 48px; height: 48px; border: 1px solid #4A4844; background: transparent; color: var(--text); font-size: 20px; cursor: pointer; font-family: 'Jost', sans-serif; }
+  .icon-btn:hover { background: var(--text); color: var(--bg); }
+  .viewer .bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+
+  footer { font-size: 11px; color: var(--muted); letter-spacing: 0.3em; }
   .toast {
     position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 20px); opacity: 0;
-    background: var(--ink); color: var(--paper); padding: 12px 20px; border-radius: 8px; font-size: 14px;
+    background: var(--text); color: var(--bg); padding: 14px 22px; font-size: 14px; font-family: 'Noto Sans TC', sans-serif;
     transition: all .3s; pointer-events: none;
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
-  @media (max-width: 420px) { .actions { grid-template-columns: 1fr; } .works { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) {
+    body { padding: 24px 14px 48px; gap: 36px; }
+    .actions { grid-template-columns: 1fr; }
+    .skills { grid-template-columns: 1fr; }
+    .work { flex-basis: 78%; }
+    .top span:last-child { display: none; }
+  }
 </style>
 </head>
 <body>
 
+<header class="top">
+  <span>LIN — DESIGN · WRITING</span>
+  <span>PORTFOLIO 2025</span>
+</header>
+
 <div class="card-wrap">
   <button class="card" id="card" aria-label="林子淇的名片，點一下翻面">
+    <!-- 正面 -->
     <div class="face front">
-      <div class="row"><div class="bar"></div><div class="label">DESIGN · WRITING</div></div>
-      <div>
-        <h1 class="name">林子淇</h1>
-        <p class="tagline">有時寫字、有時做設計、有時想</p>
-      </div>
-      <div class="row fields"><span>書籍・刊物・海報・繪本・電影美術</span><span style="color: var(--accent)">2025</span></div>
+      <div class="corner" style="left: 6cqw; top: 5cqw">NO. 01</div>
+      <div class="corner" style="right: 4cqw; bottom: 4cqw">2025</div>
+      <h1 class="name">林子淇</h1>
+      <p class="tagline">有時寫字、有時做設計、有時想</p>
+      <div class="rule"></div>
+      <div class="disc">GRAPHIC DESIGN · EDITORIAL · ILLUSTRATION<br>FILM ART DIRECTION · WRITING</div>
     </div>
+    <!-- 背面 -->
     <div class="face back">
-      <div class="row"><div class="back-name">林子淇</div><div class="bar"></div></div>
-      <div class="row">
-        <div class="info">
-          <div><div class="label">信箱 EMAIL</div><div>bubbleling1025@gmail.com</div></div>
-          <div><div class="label">作品集 PORTFOLIO</div><div>掃描 QR Code 看作品</div></div>
-        </div>
-        <svg class="qr" viewBox="0 0 37 37" role="img" aria-label="作品集網址 QR Code" shape-rendering="crispEdges"><path fill="#1E1C1A" d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM14 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM23 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM16 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM13 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM22 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM13 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM28 12h1v1h-1zM31 12h1v1h-1zM6 13h1v1h-1zM8 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM22 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM29 13h1v1h-1zM32 13h1v1h-1zM4 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM32 14h1v1h-1zM4 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM25 15h1v1h-1zM27 15h1v1h-1zM31 15h1v1h-1zM6 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM29 16h1v1h-1zM31 16h1v1h-1zM32 16h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM14 17h1v1h-1zM17 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM29 17h1v1h-1zM32 17h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM22 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM29 18h1v1h-1zM31 18h1v1h-1zM32 18h1v1h-1zM4 19h1v1h-1zM6 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM11 19h1v1h-1zM14 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM21 19h1v1h-1zM23 19h1v1h-1zM27 19h1v1h-1zM29 19h1v1h-1zM31 19h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM29 20h1v1h-1zM31 20h1v1h-1zM32 20h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM15 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM29 21h1v1h-1zM30 21h1v1h-1zM32 21h1v1h-1zM4 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM17 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM29 23h1v1h-1zM31 23h1v1h-1zM4 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM12 25h1v1h-1zM17 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM31 25h1v1h-1zM32 25h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM13 26h1v1h-1zM16 26h1v1h-1zM18 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM31 26h1v1h-1zM32 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM31 27h1v1h-1zM32 27h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM14 28h1v1h-1zM18 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM15 29h1v1h-1zM16 29h1v1h-1zM17 29h1v1h-1zM18 29h1v1h-1zM20 29h1v1h-1zM21 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM28 29h1v1h-1zM30 29h1v1h-1zM31 29h1v1h-1zM32 29h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM16 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM20 30h1v1h-1zM23 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM29 30h1v1h-1zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM14 31h1v1h-1zM15 31h1v1h-1zM18 31h1v1h-1zM20 31h1v1h-1zM21 31h1v1h-1zM23 31h1v1h-1zM24 31h1v1h-1zM25 31h1v1h-1zM26 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM31 31h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM14 32h1v1h-1zM16 32h1v1h-1zM17 32h1v1h-1zM20 32h1v1h-1zM21 32h1v1h-1zM23 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM26 32h1v1h-1zM28 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1z"></path></svg>
+      <div class="back-name">林子淇</div>
+      <div class="info">
+        <div><div class="label">EMAIL</div><div class="value">bubbleling1025@gmail.com</div></div>
+        <div><div class="label">PORTFOLIO</div><div class="value zh">掃描 QR Code 看作品</div></div>
       </div>
+      <img class="qr" src="images/qr.svg" alt="作品集網址 QR Code">
+      <div class="qr-cap">SCAN</div>
     </div>
   </button>
 </div>
-<p class="hint">點名片可以翻面</p>
 
 <main>
+  <p class="hint">點名片翻面</p>
+
   <div class="actions">
-    <button class="btn primary" id="share" type="button">分享名片</button>
+    <button class="btn" id="share" type="button">分享名片</button>
     <a class="btn" href="https://bubbleling1025.myportfolio.com" target="_blank" rel="noopener">看作品集</a>
     <button class="btn" id="save" type="button">存到聯絡人</button>
   </div>
 
   <section>
-    <h2>作品<span>WORKS</span></h2>
-    <ul class="works">
-      <li><a href="https://bubbleling1025.myportfolio.com/work" target="_blank" rel="noopener">影展手冊 <small>2025</small></a></li>
-      <li><a href="https://bubbleling1025.myportfolio.com/work" target="_blank" rel="noopener">書籍封面 <small>2025</small></a></li>
-      <li><a href="https://bubbleling1025.myportfolio.com/work" target="_blank" rel="noopener">繪本創作 <small>2025</small></a></li>
-      <li><a href="https://bubbleling1025.myportfolio.com/work" target="_blank" rel="noopener">電影美術設計 <small>2025</small></a></li>
-      <li><a href="https://bubbleling1025.myportfolio.com/work" target="_blank" rel="noopener">海報設計 <small>2025</small></a></li>
-      <li><a href="https://bubbleling1025.myportfolio.com/work" target="_blank" rel="noopener">豆花刊物設計 <small>2025</small></a></li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>關於我<span>ABOUT</span></h2>
-    <div class="persona">
-      <div class="type">審度玄蠍<small>天蠍座・AI 命盤</small></div>
-      <p>適合 AI 產品企劃／提示工程。對空間痛點有直覺，懂得拆解任務、除錯，並嚴格把關輸出品質，適合主導需求規格與結果驗收。</p>
-      <div class="tags"><span>商業嗅覺</span><span>協作溝通</span><span>品質把關</span><span>任務拆解</span></div>
+    <div class="head"><h2>作品</h2><span>WORKS</span><small>左右滑動 →</small></div>
+    <div class="strip">
+      <a class="work" href="https://bubbleling1025.myportfolio.com/16904d55dc39ca" target="_blank" rel="noopener"><div class="pic"><img src="images/w1-festival.jpg" alt="影展手冊作品圖" loading="lazy"></div><div class="t"><i>01</i>影展手冊<small>2025</small></div></a>
+      <a class="work" href="https://bubbleling1025.myportfolio.com/16904c7790bfff" target="_blank" rel="noopener"><div class="pic"><img src="images/w2-book.jpg" alt="書籍封面作品圖" loading="lazy"></div><div class="t"><i>02</i>書籍封面<small>2025</small></div></a>
+      <a class="work" href="https://bubbleling1025.myportfolio.com/16904c58c68f28" target="_blank" rel="noopener"><div class="pic"><img src="images/w3-picturebook.jpg" alt="繪本創作《候鳥與樹》" loading="lazy"></div><div class="t"><i>03</i>繪本創作<small>2025</small></div></a>
+      <a class="work" href="https://bubbleling1025.myportfolio.com/16904c4f01b26d" target="_blank" rel="noopener"><div class="pic"><img src="images/w4-film.jpg" alt="電影美術設計劇照" loading="lazy"></div><div class="t"><i>04</i>電影美術設計<small>2025</small></div></a>
+      <a class="work" href="https://bubbleling1025.myportfolio.com/16904b9ba00774" target="_blank" rel="noopener"><div class="pic"><img src="images/w5-poster.jpg" alt="海報設計作品圖" loading="lazy"></div><div class="t"><i>05</i>海報設計<small>2025</small></div></a>
+      <a class="work" href="https://bubbleling1025.myportfolio.com/16904aa76a4a00" target="_blank" rel="noopener"><div class="pic"><img src="images/w6-douhua.png" alt="豆花刊物設計作品圖" loading="lazy"></div><div class="t"><i>06</i>豆花刊物設計<small>2025</small></div></a>
     </div>
   </section>
 
-  <footer>© 2025 林子淇</footer>
+  <section>
+    <div class="head"><h2>擅長</h2><span>SKILLS</span></div>
+    <ul class="skills">
+      <li><b>書籍與刊物設計</b><span>EDITORIAL</span></li>
+      <li><b>海報設計</b><span>POSTER</span></li>
+      <li><b>插畫・繪本</b><span>ILLUSTRATION</span></li>
+      <li><b>電影美術</b><span>FILM ART</span></li>
+      <li><b>文字寫作</b><span>WRITING</span></li>
+      <li><b>企劃與品質把關</b><span>PLANNING</span></li>
+    </ul>
+  </section>
+
+  <footer>© 2025 林子淇 · LIN</footer>
 </main>
+
+<dialog class="viewer" id="viewer" aria-label="作品大圖">
+  <div class="bar">
+    <div class="nav">
+      <button class="icon-btn" id="prev" type="button" aria-label="上一件作品">←</button>
+      <button class="icon-btn" id="next" type="button" aria-label="下一件作品">→</button>
+    </div>
+    <button class="icon-btn" id="close" type="button" aria-label="關閉">✕</button>
+  </div>
+  <figure>
+    <img id="v-img" src="" alt="">
+    <figcaption><i id="v-num"></i><span id="v-title"></span><a id="v-link" href="#" target="_blank" rel="noopener">在作品集看更多 ↗</a></figcaption>
+  </figure>
+</dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
   var card = document.getElementById('card');
   card.addEventListener('click', function () { card.classList.toggle('flipped'); });
+
+  // 點作品：在同一頁跳出大圖
+  var works = Array.prototype.slice.call(document.querySelectorAll('.work'));
+  var viewer = document.getElementById('viewer');
+  var current = 0;
+  function show(i) {
+    current = (i + works.length) % works.length;
+    var w = works[current], img = w.querySelector('img');
+    document.getElementById('v-img').src = img.src;
+    document.getElementById('v-img').alt = img.alt;
+    document.getElementById('v-num').textContent = w.querySelector('.t i').textContent;
+    document.getElementById('v-title').textContent = w.querySelector('.t').childNodes[1].textContent;
+    document.getElementById('v-link').href = w.href;
+  }
+  works.forEach(function (w, i) {
+    w.addEventListener('click', function (e) { e.preventDefault(); show(i); viewer.showModal(); });
+  });
+  document.getElementById('prev').addEventListener('click', function () { show(current - 1); });
+  document.getElementById('next').addEventListener('click', function () { show(current + 1); });
+  document.getElementById('close').addEventListener('click', function () { viewer.close(); });
+  viewer.addEventListener('click', function (e) { if (e.target === viewer) viewer.close(); });
+  viewer.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
+  });
 
   var toast = document.getElementById('toast');
   function say(msg) {

@@ -86,6 +86,14 @@
   .skills b { font-family: 'Noto Sans TC', sans-serif; font-size: 16px; font-weight: 400; letter-spacing: 0.1em; }
   .skills span { font-size: 11px; letter-spacing: 0.3em; color: var(--muted); }
 
+  .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; align-items: start; }
+  .radar { width: 100%; max-width: 460px; display: block; margin: 8px auto 0; }
+  .edu { list-style: none; margin: 0; padding: 0; }
+  .edu li { border-bottom: 1px solid var(--line); padding: 22px 0; display: flex; flex-direction: column; gap: 8px; }
+  .edu b { font-family: 'Noto Serif TC', serif; font-weight: 500; font-size: 20px; letter-spacing: 0.1em; }
+  .edu span { font-family: 'Noto Sans TC', sans-serif; font-size: 15px; color: var(--muted); letter-spacing: 0.15em; }
+  @media (max-width: 760px) { .duo { grid-template-columns: 1fr; gap: 64px; } }
+
   /* 作品大圖視窗 */
   .viewer { border: 0; padding: 0; background: transparent; color: var(--text); max-width: min(1100px, 94vw); width: 100%; }
   .viewer::backdrop { background: rgba(5,5,5,.92); }
@@ -179,6 +187,42 @@
       <li><b>企劃與品質把關</b><span>PLANNING</span></li>
     </ul>
   </section>
+
+  <div class="duo">
+    <section>
+      <div class="head"><h2>技術六角形</h2><span>PROFILE</span></div>
+      <svg class="radar" viewBox="-40 0 480 400" role="img" aria-label="技術六角形：探索動機 20、技術底子 35、學習敏捷 20、協作溝通 45、商業嗅覺 60、行動執行 25（滿分 100）">
+        <g fill="none" stroke="#3A3936" stroke-width="1">
+          <polygon points="200,60 321.2,130 321.2,270 200,340 78.8,270 78.8,130"/>
+          <polygon points="200,95 290.9,147.5 290.9,252.5 200,305 109.1,252.5 109.1,147.5"/>
+          <polygon points="200,130 260.6,165 260.6,235 200,270 139.4,235 139.4,165"/>
+          <polygon points="200,165 230.3,182.5 230.3,217.5 200,235 169.7,217.5 169.7,182.5"/>
+          <path d="M200 200L200 60M200 200L321.2 130M200 200L321.2 270M200 200L200 340M200 200L78.8 270M200 200L78.8 130"/>
+        </g>
+        <polygon points="200,172 242.4,175.5 224.2,214 200,263 127.3,242 169.7,182.5" fill="rgba(237,234,228,.16)" stroke="#EDEAE4" stroke-width="1.5"/>
+        <g fill="#EDEAE4">
+          <circle cx="200" cy="172" r="3.5"/><circle cx="242.4" cy="175.5" r="3.5"/><circle cx="224.2" cy="214" r="3.5"/>
+          <circle cx="200" cy="263" r="3.5"/><circle cx="127.3" cy="242" r="3.5"/><circle cx="169.7" cy="182.5" r="3.5"/>
+        </g>
+        <g font-family="Noto Sans TC, sans-serif" font-size="14" letter-spacing="1.5">
+          <text x="200" y="22" text-anchor="middle" fill="#8F8A82">探索動機</text><text x="200" y="44" text-anchor="middle" fill="#EDEAE4" font-family="Jost, sans-serif" font-size="16">20</text>
+          <text x="336" y="112" fill="#8F8A82">技術底子</text><text x="336" y="134" fill="#EDEAE4" font-family="Jost, sans-serif" font-size="16">35</text>
+          <text x="336" y="278" fill="#8F8A82">學習敏捷</text><text x="336" y="300" fill="#EDEAE4" font-family="Jost, sans-serif" font-size="16">20</text>
+          <text x="200" y="366" text-anchor="middle" fill="#8F8A82">協作溝通</text><text x="200" y="388" text-anchor="middle" fill="#EDEAE4" font-family="Jost, sans-serif" font-size="16">45</text>
+          <text x="64" y="278" text-anchor="end" fill="#8F8A82">商業嗅覺</text><text x="64" y="300" text-anchor="end" fill="#EDEAE4" font-family="Jost, sans-serif" font-size="16">60</text>
+          <text x="64" y="112" text-anchor="end" fill="#8F8A82">行動執行</text><text x="64" y="134" text-anchor="end" fill="#EDEAE4" font-family="Jost, sans-serif" font-size="16">25</text>
+        </g>
+      </svg>
+    </section>
+
+    <section>
+      <div class="head"><h2>學歷</h2><span>EDUCATION</span></div>
+      <ul class="edu">
+        <li><b>國立臺北藝術大學</b><span>電影創作學系</span></li>
+        <li><b>國立彰化高級商業職業學校</b><span>廣告設計科</span></li>
+      </ul>
+    </section>
+  </div>
 
   <footer>© 2025 林子淇 · LIN</footer>
 </main>
